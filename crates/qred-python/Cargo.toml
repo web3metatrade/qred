@@ -1,0 +1,15 @@
+[package]
+name = "qred-python"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Native Rust PyO3 Python bindings for QRED-002 Open Standard"
+
+[lib]
+name = "qred_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module"] }
+qred-core = { path = "../qred-core" }

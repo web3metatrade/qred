@@ -1,0 +1,54 @@
+name: QRED-002 Cross-Language Conformance & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  conformance-js-python-c:
+    name: Conformance (JS + Python + C99)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run JavaScript (@qred/core) conformance
+        run: node packages/js/test/conformance.mjs
+      - name: Run Python (qred-standard) conformance
+        run: python3 packages/python/tests/test_conformance.py
+      - name: Compile & run C99 (qred.h / qred.c) conformance
+        run: |
+          gcc -std=c99 -O2 -Wall -Wextra -Werror -Ipackages/c/include packages/c/src/qred.c packages/c/test/test_conformance.c -o /tmp/qred_c_test
+          URLS=$(python3 -c "import json; s=json.load(open('test-vectors/qred-002-vectors.json')); print('\n'.join([v['url'] for v in s['documentVectors']] + [s['encryptedVector']['url']] + [l['url'] for l in s['chainVector']['links']]))")
+          /tmp/qred_c_test $URLS
+
+  rust-core-and-cli:
+    name: Rust Core, C-FFI & CLI
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Rust workspace conformance tests
+        run: cargo test --workspace
+      - name: Build release CLI & native libqred
+        run: cargo build --release -p qred-core -p qred-cli
+
+  python-wheels:
+    name: Build Native PyO3 Wheels (maturin)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with:
+          working-directory: crates/qred-python
+          command: build
+          args: --release --out dist

@@ -1,0 +1,24 @@
+[package]
+name = "qred-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+description = "QRED-002 Open Standard core codec (QR-B43/B42, CRC16-CCITT, frame parser, RFC-6962 Merkle root, C-FFI & WASM)"
+
+[lib]
+name = "qred_core"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[features]
+default = []
+wasm = ["dep:wasm-bindgen"]
+
+[dependencies]
+sha2 = "0.10"
+wasm-bindgen = { version = "0.2", optional = true }
+
+[dev-dependencies]
+serde_json = "1.0"

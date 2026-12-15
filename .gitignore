@@ -1,0 +1,23 @@
+# Rust build artifacts
+/target/
+**/target/
+Cargo.lock
+
+# Node / JS
+node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+!packages/js/dist/
+
+# C / OS
+*.o
+*.so
+*.a
+*.dylib
+.DS_Store

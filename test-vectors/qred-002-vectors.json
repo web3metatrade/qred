@@ -1,0 +1,282 @@
+{
+  "standard": "QRED-002",
+  "version": "2.0.0",
+  "author": "Alex Patrut",
+  "authorUrl": "https://patrut.com",
+  "license": "CC-BY-SA-4.0",
+  "licenseUrl": "https://docs.qred.dev/LICENSE.MD",
+  "cdnBundle": {
+    "url": "https://registry.qred.dev/v2/qred.min.js",
+    "integrity": "sha384-dfBp2YTxPlY7vTrBF5exRxN3rs4vsKdReVLeEiqpSErGVrhP+1ukYulcntkO9LM1",
+    "bytes": 216897
+  },
+  "generatedAt": "2026-12-15T19:21:45.049Z",
+  "radixVectors": [
+    {
+      "name": "empty",
+      "inputHex": "",
+      "qrB43": "1",
+      "qrB42": "1",
+      "crc16Hex": "ffff"
+    },
+    {
+      "name": "single_zero",
+      "inputHex": "00",
+      "qrB43": "5/",
+      "qrB42": "64",
+      "crc16Hex": "e1f0"
+    },
+    {
+      "name": "leading_zeros",
+      "inputHex": "000001ff",
+      "qrB43": "T9B:ZB",
+      "qrB42": "W$B70B",
+      "crc16Hex": "a901"
+    },
+    {
+      "name": "ascii_qred",
+      "inputHex": "515245442d30303220627920416c657820506174727574",
+      "qrB43": ".B639.969K*AVKF5IA-TVWF7+9GYEI73IB",
+      "qrB42": "23LVILBEU3UEA0LI2C07VH23M-HKG22ML8W",
+      "crc16Hex": "9250"
+    },
+    {
+      "name": "all_ff",
+      "inputHex": "ffffffffffffffff",
+      "qrB43": "-U5E/F9LB-L+",
+      "qrB42": "19I0Q$SJGHHIV",
+      "crc16Hex": "97df"
+    }
+  ],
+  "documentVectors": [
+    {
+      "id": "vec-01-markdown",
+      "docType": 0,
+      "docTypeName": "markdown",
+      "url": "HTTPS://QRED.DEV/#33JA-36X89.P:1VS-1LQ3N7$JRU-D.QWR7.*KBHOVYXEUF+P7N2RJRAIV991EMBJH3CU.$+0CEXEMUEQBWIR:JF-81$ZQOE$SCK6MU.J2BJ:G3$H5II$97B$NMPNTE90U",
+      "payloadB43": "33JA-36X89.P:1VS-1LQ3N7$JRU-D.QWR7.*KBHOVYXEUF+P7N2RJRAIV991EMBJH3CU.$+0CEXEMUEQBWIR:JF-81$ZQOE$SCK6MU.J2BJ:G3$H5II$97B$NMPNTE90U",
+      "binaryHex": "230174009cc99088d9b1d559cda886c8c1c05714a01812319ece2ec0cf04e476e26907c6a8f64357149010b3eb97d31543734bc3b3b691e7d7fa13539e64df85ca6b77a938c7a25953dfa7d9e46b2770f47918d6f9b2f6",
+      "binaryBytes": 87,
+      "codec": "DICT-LZ-AC",
+      "qrVersion": 5,
+      "qrModules": 37,
+      "docHashSha256": "586707a81d3c4db508883c248f72656cbfe0c743f33af1d13de72d7c7ea77de0",
+      "expectedContent": "# QRED-002 Standard\n\nCreated by **Alex Patrut** (`patrut.com`).\n\n- 98.66% QR-B43 density\n- Zero-knowledge `#` fragment"
+    },
+    {
+      "id": "vec-02-invoice-formula",
+      "docType": 1,
+      "docTypeName": "invoice",
+      "url": "HTTPS://QRED.DEV/#1RS288BD9QPZOY6XO4Q3CZXO/FFT.9:K243RQKU*9O90FRFUU3I/V9O37VI4P30WX:ZYTTMZ7D.2SSW-FQH+1-IG5N-AG3T+9B5.NRBTT7XEDIUH87AL9K-GJVPG$SLJQ3FHGMNY4$PFJYT76OD:1775/66NU9VM4CCDQOWWTNP9HP+B$FBW128VA2SCBN:OW2.RKY0.MWQ30C56MJKIH+22APHMUAI7I",
+      "payloadB43": "1RS288BD9QPZOY6XO4Q3CZXO/FFT.9:K243RQKU*9O90FRFUU3I/V9O37VI4P30WX:ZYTTMZ7D.2SSW-FQH+1-IG5N-AG3T+9B5.NRBTT7XEDIUH87AL9K-GJVPG$SLJQ3FHGMNY4$PFJYT76OD:1775/66NU9VM4CCDQOWWTNP9HP+B$FBW128VA2SCBN:OW2.RKY0.MWQ30C56MJKIH+22APHMUAI7I",
+      "binaryHex": "2601c001c1ace6a2876c697e2fbba48b4c25ef20407ca4d11967b43f383465577a48c6eb4b5ca65c1ad79cf62bc1d146ce5f0328172ea06c0459c07e53ac06f07dcc88fa88bee62b5a03798511c38b410e71f0884049442b0612c485325c85bf50f851b998d7d69383a073015e6c23169082cbb26faf2a1001e1efbd24a9457f5e6eb77af740e94c2cc2fe3a6fcdd7214cacac389310da71",
+      "binaryBytes": 152,
+      "codec": "PPM-W",
+      "qrVersion": 8,
+      "qrModules": 49,
+      "docHashSha256": "3f8d1b35218b21e3c90795b002389624efaff57f2ecb3df61ed85d8a69d55c80",
+      "expectedContent": {
+        "id": "INV-2026-001",
+        "status": "PAID",
+        "currency": "EUR",
+        "issueDate": "2026-12-15",
+        "dueDate": "2027-01-14",
+        "issuer": {
+          "name": "Patrut Open Labs",
+          "address": "Bucharest, RO",
+          "email": "alex@patrut.com"
+        },
+        "client": {
+          "name": "Community Member SRL",
+          "address": "Cluj-Napoca, RO"
+        },
+        "items": [
+          {
+            "desc": "QRED-002 Integration",
+            "qty": 4,
+            "unitPrice": 125,
+            "total": 500
+          },
+          {
+            "desc": "Offline PWA Audit",
+            "qty": 2,
+            "unitPrice": 150,
+            "total": 300
+          }
+        ],
+        "taxRate": 19,
+        "subtotal": 800,
+        "taxAmount": 152,
+        "grandTotal": 952,
+        "notes": "Formula-elided totals verified offline."
+      }
+    },
+    {
+      "id": "vec-03-table-formula",
+      "docType": 2,
+      "docTypeName": "table",
+      "url": "HTTPS://QRED.DEV/#1TRDY.73X-8$D817M.5KO9OTL*IX5LANLEQQCZRQ*2U.92HQFGK1M2I8VOM0UGQ5$DDNORJN/VFX2JL*O*9GL9J*BZ6989N*QR*8JG/IT91L+L",
+      "payloadB43": "1TRDY.73X-8$D817M.5KO9OTL*IX5LANLEQQCZRQ*2U.92HQFGK1M2I8VOM0UGQ5$DDNORJN/VFX2JL*O*9GL9J*BZ6989N*QR*8JG/IT91L+L",
+      "binaryHex": "2a0158c6038f823e72451297ef394f65a4f210d326b298d3d5beb6279f0006d5b262e28929601d4235b69e6e8f47af3c5dd23828acf50bbdc8d4762866b9c61b241aaa3dcff739f4fdc2",
+      "binaryBytes": 74,
+      "codec": "PPM-W",
+      "qrVersion": 5,
+      "qrModules": 37,
+      "docHashSha256": "a405cc642ab158b243bea0f09facb37a77066ab035e590e6253f2bb61abfece0",
+      "expectedContent": {
+        "title": "QRED Benchmark Matrix",
+        "headers": [
+          "Item",
+          "Qty",
+          "Price",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Sensor A",
+            10,
+            12.5,
+            125
+          ],
+          [
+            "Sensor B",
+            20,
+            8,
+            160
+          ],
+          [
+            "Gateway",
+            2,
+            199,
+            398
+          ]
+        ]
+      }
+    },
+    {
+      "id": "vec-04-svg",
+      "docType": 3,
+      "docTypeName": "svg",
+      "url": "HTTPS://QRED.DEV/#2HPSIQD2EQQ2O-QK9JAU4SHGMRK*-+PRI97.NXDRTLAYBI0XMKSM9IK:RX6NHE67UKCP..F8.0FL",
+      "payloadB43": "2HPSIQD2EQQ2O-QK9JAU4SHGMRK*-+PRI97.NXDRTLAYBI0XMKSM9IK:RX6NHE67UKCP..F8.0FL",
+      "binaryHex": "2e0132be4d2de218a4eb7bc4a81b10c97e36c34ed713599721615a5f2935a01e4287ce053a7942de114e20a5e26caf1cd6ccd6",
+      "binaryBytes": 51,
+      "codec": "PPM-W",
+      "qrVersion": 4,
+      "qrModules": 33,
+      "docHashSha256": "1135dcd1106a1b3a02ebb3e50ddfdb47e39eb5e647b65628f026089007063ba0",
+      "expectedContent": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 60\"><rect x=\"0\" y=\"0\" width=\"120\" height=\"60\" rx=\"8\" fill=\"#0071e3\"/><text x=\"60\" y=\"36\" font-family=\"sans-serif\" fill=\"#ffffff\" font-size=\"18\" text-anchor=\"middle\">QRED</text></svg>"
+    },
+    {
+      "id": "vec-05-structured-json",
+      "docType": 4,
+      "docTypeName": "structured",
+      "url": "HTTPS://QRED.DEV/#8+XC4$0O.H62X4W/*T$KEBX+*G5KJ33:J-B5NOUB/MCB1L5X:/PB6A*9Y*QKVI817WI+VNE4B9GMUN$JJXZ40IB2:KVKDLWM6.9-ZR$SP+F88-NNGI/8U6D*JUV97J+.U$6JVK*PFOGR-B",
+      "payloadB43": "8+XC4$0O.H62X4W/*T$KEBX+*G5KJ33:J-B5NOUB/MCB1L5X:/PB6A*9Y*QKVI817WI+VNE4B9GMUN$JJXZ40IB2:KVKDLWM6.9-ZR$SP+F88-NNGI/8U6D*JUV97J+.U$6JVK*PFOGR-B",
+      "binaryHex": "320174c061bf266bcafab7137f6a7c338f686a62e9c04e02306a51fb956cb543a72b178d10f87a0b6189564305c8c5461e0178621badb8e30eca524f0a1ed363c3f51f8f1a861218d94a4d0bf200bcddaf9b32266cc2edc6bef69a399b68e864",
+      "binaryBytes": 96,
+      "codec": "PPM-W",
+      "qrVersion": 6,
+      "qrModules": 41,
+      "docHashSha256": "336b69e64e9cf8e7836edf75a8604f12ea214aa663580de0447ef28e7306dbbd",
+      "expectedContent": {
+        "standard": "QRED-002",
+        "author": "Alex Patrut",
+        "url": "https://patrut.com",
+        "version": 2,
+        "active": true,
+        "tags": [
+          "qr",
+          "offline",
+          "open"
+        ]
+      }
+    },
+    {
+      "id": "vec-06-raw-unicode",
+      "docType": 5,
+      "docTypeName": "raw",
+      "url": "HTTPS://QRED.DEV/#2P91CS95.R$D1F4/G7*GA0ECDG5SZB/L-PB9U6-LMADP7DHOE+H:+C1PPP:.C-RB4*UY+S3YMRRKKNE4VQ5BQ*N3WRT.SI*M3:X9GNH3",
+      "payloadB43": "2P91CS95.R$D1F4/G7*GA0ECDG5SZB/L-PB9U6-LMADP7DHOE+H:+C1PPP:.C-RB4*UY+S3YMRRKKNE4VQ5BQ*N3WRT.SI*M3:X9GNH3",
+      "binaryHex": "360148554c1437df0ac7c20662ab5a38c854554661626cb63a0452ec7405794db7acab4b2dd12b805f58b08de40659f0693c501b0b71af4a1469f94029950b34c6df8a90ffef",
+      "binaryBytes": 70,
+      "codec": "PPM-W",
+      "qrVersion": 5,
+      "qrModules": 37,
+      "docHashSha256": "c36694c6c884ec4fee89b45950aea07bb497952093ea3361dd3c4cc675e9268a",
+      "expectedContent": "Standard deschis QRED-002 — ăâîșț ĂÂÎȘȚ · 日本語 · 🔐"
+    },
+    {
+      "id": "vec-07-template-inline",
+      "docType": 6,
+      "docTypeName": "template",
+      "url": "HTTPS://QRED.DEV/#BQ-M15RZGK*X*-TO3GS:VCQW6ICOD/5HW2NO51OI2.PY1GBXCTL*30CZT4G6QQWTKYNOXI4AAD5LLZLL-*8-WK2-FWMS5$1W52AH4D-9/0MK$R8S-W*GZBIH+B1X+:LY3:D036ZJTV:8DESP2W2VQ:O4.QXHI12$+.3WLR1",
+      "payloadB43": "BQ-M15RZGK*X*-TO3GS:VCQW6ICOD/5HW2NO51OI2.PY1GBXCTL*30CZT4G6QQWTKYNOXI4AAD5LLZLL-*8-WK2-FWMS5$1W52AH4D-9/0MK$R8S-W*GZBIH+B1X+:LY3:D036ZJTV:8DESP2W2VQ:O4.QXHI12$+.3WLR1",
+      "binaryHex": "3b017e9740c242f6b250e28652a715d56259f49f2c45b3448627ad57d6498804ca7af6af8c1d33d20c9600c7fdcdcaf784780ad001ff0faaec79e827a114009a40488208f33ce9c2549105a50de239e149548cb026ffe6a73b1151e055a678fd9b875fd940952da33ef14bba2a6658bf2c",
+      "binaryBytes": 113,
+      "codec": "DICT-LZ-AC",
+      "qrVersion": 6,
+      "qrModules": 41,
+      "docHashSha256": "38d9952fab95d3406834de2fa7beb0122181774a56a7693697c3d223a11f7de4",
+      "expectedContent": {
+        "qtid": "INLINE",
+        "data": {
+          "id": "RCP-2026-01",
+          "status": "PAID",
+          "vendor": "QRED Open Lab",
+          "amount": 149.95
+        }
+      }
+    },
+    {
+      "id": "vec-08-template-capsule",
+      "docType": 7,
+      "docTypeName": "template_def",
+      "url": "HTTPS://QRED.DEV/#1O1419CC6WXBWB6RO:6H$4E5UDDI*20.KBLCN*Q12HI0-K5QR-6PRPCNRF73HC50VUCOU+LVL*HPIIEH35RDVF2N5QCCH+.DQI*5C5C-T-4D4EAJ$DEL27U$08PP/Q/PM+J$$T$6E$BCZ",
+      "payloadB43": "1O1419CC6WXBWB6RO:6H$4E5UDDI*20.KBLCN*Q12HI0-K5QR-6PRPCNRF73HC50VUCOU+LVL*HPIIEH35RDVF2N5QCCH+.DQI*5C5C-T-4D4EAJ$DEL27U$08PP/Q/PM+J$$T$6E$BCZ",
+      "binaryHex": "3f016b007b2c46d1add0bafa2bf93c69f751a8a031e565a428d886e9ba73c0d0cb045275583b20de781950d6516c3ea16ed898d1123a65ecc7cfcb8f7803da1f90eaec480931ab670dcbb300d3484901c8770413b49afcbb7b00bc3600ed57",
+      "binaryBytes": 95,
+      "codec": "DICT-LZ-AC",
+      "qrVersion": 6,
+      "qrModules": 41,
+      "docHashSha256": "2e491a5c5a230993fd43ebd5104053b3fb12b60758d4969511d2dc07192f0432",
+      "expectedContent": {
+        "qtid": "P-0001",
+        "templateName": "Conformance Receipt",
+        "author": "Alex Patrut"
+      }
+    }
+  ],
+  "encryptedVector": {
+    "id": "vec-09-aes256gcm-v2-aad",
+    "passphrase": "qred-test-vector-pass",
+    "kdf": "PBKDF2-SHA256 (210,000 iterations, 16-byte salt, header AAD)",
+    "url": "HTTPS://QRED.DEV/#1WOC2SM6I.LEN6O-KW:25$F9ODWH-3:+YVXQOINCC2F1GKYSGVC:*Y1C5*+*Q/PGFFLHKMNLKUDSDR0MEXR*HZEUQHLQI6D:+NELTYCG9795IL",
+    "expectedContent": "Confidential QRED-002 Test Vector"
+  },
+  "chainVector": {
+    "id": "vec-10-hash-chain-merkle",
+    "chainId": "CONFORMANCE",
+    "merkleRootSha256": "86457cfe0aeab689542d97d8547ae1c135eff80d62bec605ded6979e67e1a8a3",
+    "links": [
+      {
+        "seq": 0,
+        "url": "HTTPS://QRED.DEV/#1JRS1Y7W3PMH-HWESW-PRMJCQ///O8WSNDEJ5SXHJ-V9YWQ-/5WZ05:U*",
+        "docHash": "bd64e82922453ab8361cafef175c6d6467b00f8a274ae4614522e5824a63eb46",
+        "prevHashHex": null
+      },
+      {
+        "seq": 1,
+        "url": "HTTPS://QRED.DEV/#DF1KWOCHVO5E07FP-289:CPW-NV-1BVO6+-P1W5I8Z8:/G:/MOJKFF*93FFR8:4T:G9/G1BSOQU4H:TS",
+        "docHash": "60c3da3edc34155601346f7d41c128720cdc46ff9ccc08ec7e119aadcdff3f20",
+        "prevHashHex": "bd64e82922453ab8361cafef175c6d64"
+      },
+      {
+        "seq": 2,
+        "url": "HTTPS://QRED.DEV/#B073.Z3*7T9-:ZF/STJC/P*K-*PMLK.CXY67D--OJ.VWR+3FSQ24/1BI2GXNKJ7:-ZR5NZLS5F9KI5CIB00",
+        "docHash": "bcbfdf2b72a3575b87d67cc3cd1b446437faeb8fd07d0dd0802e730b4993d337",
+        "prevHashHex": "60c3da3edc34155601346f7d41c12872"
+      }
+    ]
+  }
+}

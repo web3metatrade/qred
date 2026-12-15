@@ -1,0 +1,51 @@
+{
+  "name": "@qred/core",
+  "version": "2.0.0",
+  "description": "QRED-002 Open Standard zero-dependency SDK for encoding, decoding, signing, encrypting, and verifying high-density QR web links.",
+  "type": "module",
+  "main": "./dist/qred.min.js",
+  "module": "./dist/qred.min.js",
+  "types": "./dist/qred.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/qred.d.ts",
+      "import": "./dist/qred.min.js",
+      "default": "./dist/qred.min.js"
+    }
+  },
+  "files": [
+    "dist/qred.min.js",
+    "dist/qred.d.ts",
+    "../../LICENSE.MD"
+  ],
+  "scripts": {
+    "test": "node ./test/conformance.mjs"
+  },
+  "keywords": [
+    "qred",
+    "qred-002",
+    "qr",
+    "qr-code",
+    "base43",
+    "offline-documents",
+    "merkle-chain",
+    "ed25519",
+    "zero-knowledge",
+    "open-standard"
+  ],
+  "author": {
+    "name": "Alex Patrut",
+    "email": "alex@patrut.com",
+    "url": "https://patrut.com"
+  },
+  "homepage": "https://docs.qred.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/web3metatrade/qred.git",
+    "directory": "packages/js"
+  },
+  "license": "LGPL-3.0-or-later",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

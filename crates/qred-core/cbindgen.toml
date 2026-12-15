@@ -1,0 +1,10 @@
+language = "C"
+include_guard = "QRED_RS_FFI_H"
+cpp_compat = true
+header = """
+/*
+ * SPDX-License-Identifier: LGPL-3.0-or-later
+ * QRED-002 Open Standard — Auto-generated C/C++ FFI Header (via cbindgen)
+ * Author & Creator: Alex Patrut (https://patrut.com · alex@patrut.com)
+ */
+"""
