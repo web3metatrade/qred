@@ -5,7 +5,7 @@
 [![App License](https://img.shields.io/badge/Apps%20%26%20API-GNU%20AGPL--3.0--or--later-0a84ff)](./LICENSE.MD)
 [![Spec License](https://img.shields.io/badge/Spec%20%26%20Vectors-CC%20BY--SA%204.0-ff9500)](./LICENSE.MD)
 
-> **Created by [Alex Patrut](https://patrut.com)** (`alex@patrut.com`) · Official Docs: [docs.qred.dev](https://docs.qred.dev) · Live App: [qred.dev](https://qred.dev) · Studio: [studio.qred.dev](https://studio.qred.dev)
+> **Created by [Alex Patrut](https://patrut.com)** (`alex@patrut.com`) · Official Docs: [docs.qred.dev](https://docs.qred.dev) · **[Full Install & Config Guide](./docs/INSTALL.md)** · **[Verified Download Kits + SHA-256](https://registry.qred.dev/v2/kits/SHA256SUMS.txt)** · Live App: [qred.dev](https://qred.dev) · Studio: [studio.qred.dev](https://studio.qred.dev)
 
 **QRED-002** is an open, zero-knowledge, high-density standard for encapsulating rich offline documents (Markdown, Invoices, Tables, SVG, JSON, Templates, Merkle-Chained & Ed25519-Signed documents) inside clickable QR web links at **98.66% of the ISO/IEC 18004 QR Alphanumeric physical channel limit** (`QR-B43`).
 
