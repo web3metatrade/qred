@@ -7,8 +7,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-static const char ALPHABET_B43[43] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$*+-./:";
-static const char ALPHABET_B42[42] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$*+-.:";
+static const char ALPHABET_B43[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$*+-./:";
+static const char ALPHABET_B42[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$*+-.:";
 
 static int lookup_char(char c, const char *alphabet, size_t base) {
     for (size_t i = 0; i < base; i++) {
