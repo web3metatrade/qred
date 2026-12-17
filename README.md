@@ -130,3 +130,12 @@ QRED-002 uses a **3-Tier Open Standard License** designed so every improvement t
 3. **Specification & Test Vectors (`spec/`, `test-vectors/`)** — `CC BY-SA 4.0` + Royalty-Free Standard Pledge
 
 All distributions, forks, and integrations **must preserve attribution** to the **QRED-002 Open Standard**, its creator **Alex Patrut**, and **`https://patrut.com`**. See [`LICENSE.MD`](./LICENSE.MD) for full terms.
+
+---
+
+## Experimental PoC Disclaimer, Acceptable Use & Security
+
+- **Personal / Academic / PoC Status:** QRED (`*.qred.dev`) is an independent personal open-source project created for research, education, and technical proof-of-concept demonstration. It is provided **"AS IS" and "AS AVAILABLE"** without warranty or SLA — **self-host** under your own domain for any production or commercial deployment.
+- **Not a Qualified Trust Service:** QRED is **not** an eIDAS QTSP, certificate authority, fiscal/tax platform, or medical system, and must not be used in life-safety or regulated critical infrastructure without independent certification.
+- **Third-Party Content (`#`):** Links beginning with `HTTPS://QRED.DEV/#...` are decoded 100% locally in the user's browser and are **not hosted, verified, or endorsed** by `qred.dev` or Alex Patrut.
+- **Legal, Privacy & Abuse:** Full [Terms of Use & Acceptable Use Policy](https://qred.dev/terms) · [Zero-Knowledge Privacy Policy (GDPR)](https://qred.dev/privacy) · [Security & Abuse Reporting (`SECURITY.md`)](./SECURITY.md).
