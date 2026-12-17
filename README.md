@@ -7,7 +7,7 @@
 
 > **Created by [Alex Patrut](https://patrut.com)** (`alex@patrut.com`) · Official Docs: [docs.qred.dev](https://docs.qred.dev) · **[Full Install & Config Guide](./docs/INSTALL.md)** · **[Verified Download Kits + SHA-256](https://registry.qred.dev/v2/kits/SHA256SUMS.txt)** · Live App: [qred.dev](https://qred.dev) · Studio: [studio.qred.dev](https://studio.qred.dev)
 
-**QRED-002** is an open, zero-knowledge, high-density standard for encapsulating rich offline documents (Markdown, Invoices, Tables, SVG, JSON, Templates, Merkle-Chained & Ed25519-Signed documents) inside clickable QR web links at **98.66% of the ISO/IEC 18004 QR Alphanumeric physical channel limit** (`QR-B43`).
+**QRED-002** is an open, zero-knowledge, high-density standard for encapsulating rich offline documents (Markdown, Invoices, Tables, SVG, JSON, Templates, Merkle-Chained & Ed25519-Signed documents) inside clickable QR web links at **99.66% of the ISO/IEC 18004 QR Numeric physical channel limit** (`QR-B10`, up to `2,924 B` in V40-L) or `98.66%` (`QR-B43` shortest URL), powered by a **7-codec BROTLI-11 tournament**, `QBIN` binary framing, per-template custom dictionaries (`0xFE`), and up to **65,535-disk Multi-QR (`0xE8`)**.
 
 ---
 
@@ -31,7 +31,7 @@
 ```
 
 > **SRI Integrity (`sha384`):**
-> `sha384-dfBp2YTxPlY7vTrBF5exRxN3rs4vsKdReVLeEiqpSErGVrhP+1ukYulcntkO9LM1`
+> `sha384-KIVnZ2eCrJDdEvsOB1Tc/sxa3vPclHSX8JIvHOHzAMx1ZasocDzdCxr4t+DByN81`
 
 ### 2. Node.js / TypeScript (`@qred/core`)
 

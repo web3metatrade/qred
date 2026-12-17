@@ -1,6 +1,6 @@
 """
 SPDX-License-Identifier: LGPL-3.0-or-later
-QRED-002 Open Standard Python Reference SDK (v2.0.0)
+QRED-002 Open Standard Python Reference SDK (v2.3.0)
 Author & Creator: Alex Patrut (https://patrut.com · alex@patrut.com)
 Specification   : https://docs.qred.dev/QRED-002.md
 """
@@ -12,9 +12,11 @@ from dataclasses import dataclass
 from typing import List, Optional, Sequence
 from urllib.parse import urlparse
 
+ALPHABET_B10 = "0123456789"
 ALPHABET_B43 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$*+-./:"
 ALPHABET_B42 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$*+-.: "[:42]
 
+_MAP_B10 = {ch: i for i, ch in enumerate(ALPHABET_B10)}
 _MAP_B43 = {ch: i for i, ch in enumerate(ALPHABET_B43)}
 _MAP_B42 = {ch: i for i, ch in enumerate(ALPHABET_B42)}
 
@@ -36,6 +38,7 @@ CODEC_NAMES = (
     "DICT-LZ-AC",
     "LZ-PPM-RC",
     "DEFLATE-RAW",
+    "BROTLI-11",
 )
 
 FLAG_CRC16 = 0x01
@@ -45,7 +48,7 @@ FLAG_KEY_ID = 0x08
 
 QRED_STANDARD = {
     "protocol": "QRED-002",
-    "version": "2.0.0",
+    "version": "2.3.0",
     "author": "Alex Patrut",
     "author_url": "https://patrut.com",
     "license": "LGPL-3.0-or-later",
@@ -85,6 +88,21 @@ def _decode_radix(text: str, lookup: dict[str, int], base: int) -> bytes:
     if raw[0] != 1:
         raise ValueError("Corrupt sentinel byte")
     return raw[1:]
+
+
+def is_base10_payload(text: str) -> bool:
+    """Return True when text consists exclusively of ASCII digits 0-9 (QR-B10)."""
+    return bool(text) and text.isascii() and text.isdigit()
+
+
+def encode_base10(data: bytes) -> str:
+    """Encode bytes into QR-B10 Numeric (99.66% ISO/IEC 18004 QR capacity, up to 2,924 B in V40-L)."""
+    return _encode_radix(data, ALPHABET_B10)
+
+
+def decode_base10(text: str) -> bytes:
+    """Decode QR-B10 Numeric string back into exact original bytes."""
+    return _decode_radix(text, _MAP_B10, 10)
 
 
 def encode_base43(data: bytes) -> str:
@@ -154,7 +172,23 @@ def extract_payload(url_or_payload: str) -> tuple[str, str]:
 def inspect_qred_link(url_or_payload: str) -> QredFrameInfo:
     """Decode & verify a QRED-002 link header, CRC16-CCITT, SHA-256 docHash, and RAW/DEFLATE text."""
     payload_str, mode = extract_payload(url_or_payload)
-    binary = decode_base42(payload_str) if mode == "path" else decode_base43(payload_str)
+    binary: Optional[bytes] = None
+    if is_base10_payload(payload_str):
+        try:
+            b10 = decode_base10(payload_str)
+            if len(b10) >= 2:
+                ver = (b10[0] >> 5) & 0x07
+                has_crc10 = bool(b10[1] & FLAG_CRC16)
+                crc_ok = (not has_crc10) or (
+                    len(b10) >= 4
+                    and ((b10[-2] << 8) | b10[-1]) == crc16_ccitt(b10[:-2])
+                )
+                if ver in (1, 2) and crc_ok:
+                    binary = b10
+        except ValueError:
+            pass
+    if binary is None:
+        binary = decode_base42(payload_str) if mode == "path" else decode_base43(payload_str)
     if len(binary) < 2:
         raise ValueError("QRED binary frame too short")
 
@@ -232,12 +266,16 @@ def compute_merkle_root(doc_hashes_hex: Sequence[str]) -> Optional[str]:
 
 
 __all__ = [
+    "ALPHABET_B10",
     "ALPHABET_B43",
     "ALPHABET_B42",
     "DOC_TYPE_NAMES",
     "CODEC_NAMES",
     "QRED_STANDARD",
     "QredFrameInfo",
+    "is_base10_payload",
+    "encode_base10",
+    "decode_base10",
     "encode_base43",
     "decode_base43",
     "encode_base42",

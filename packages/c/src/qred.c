@@ -1,12 +1,13 @@
 /**
  * SPDX-License-Identifier: LGPL-3.0-or-later
- * QRED-002 Open Standard — C99 Zero-Dependency Implementation (v2.0.0)
+ * QRED-002 Open Standard — C99 Zero-Dependency Implementation (v2.3.0)
  * Author & Creator: Alex Patrut (https://patrut.com · alex@patrut.com)
  */
 #include "qred.h"
 #include <stdlib.h>
 #include <string.h>
 
+static const char ALPHABET_B10[] = "0123456789";
 static const char ALPHABET_B43[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$*+-./:";
 static const char ALPHABET_B42[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$*+-.:";
 
@@ -35,8 +36,8 @@ static qred_status_t encode_radix(
     num[0] = 0x01;
     if (in_len > 0) memcpy(num + 1, in, in_len);
 
-    /* Worst-case output length: ceil((8*in_len + 1) / log2(42)) + 2 */
-    size_t max_chars = (in_len * 2) + 8;
+    /* Worst-case output length: ceil((8*in_len + 1) / log2(10)) <= 2.41*in_len + 2 */
+    size_t max_chars = (in_len * 3) + 8;
     char *rev = (char *)malloc(max_chars);
     if (!rev) {
         free(num);
@@ -134,6 +135,22 @@ static qred_status_t decode_radix(
     return QRED_OK;
 }
 
+int qred_is_base10_payload(const char *in, size_t in_len) {
+    if (!in || in_len == 0) return 0;
+    for (size_t i = 0; i < in_len; i++) {
+        if (in[i] < '0' || in[i] > '9') return 0;
+    }
+    return 1;
+}
+
+qred_status_t qred_encode_base10(const uint8_t *in, size_t in_len, char *out, size_t out_cap, size_t *out_len) {
+    return encode_radix(in, in_len, ALPHABET_B10, 10u, out, out_cap, out_len);
+}
+
+qred_status_t qred_decode_base10(const char *in, size_t in_len, uint8_t *out, size_t out_cap, size_t *out_len) {
+    return decode_radix(in, in_len, ALPHABET_B10, 10u, out, out_cap, out_len);
+}
+
 qred_status_t qred_encode_base43(const uint8_t *in, size_t in_len, char *out, size_t out_cap, size_t *out_len) {
     return encode_radix(in, in_len, ALPHABET_B43, 43u, out, out_cap, out_len);
 }
@@ -190,9 +207,35 @@ qred_status_t qred_inspect_url(
     }
 
     size_t plen = strlen(payload);
-    qred_status_t st = is_path
-        ? qred_decode_base42(payload, plen, frame_buf, frame_cap, frame_len)
-        : qred_decode_base43(payload, plen, frame_buf, frame_cap, frame_len);
+    qred_status_t st = QRED_ERR_CORRUPT_DATA;
+    int decoded_b10 = 0;
+    if (qred_is_base10_payload(payload, plen)) {
+        size_t b10_len = 0;
+        if (qred_decode_base10(payload, plen, frame_buf, frame_cap, &b10_len) == QRED_OK && b10_len >= 2) {
+            uint8_t ver = (uint8_t)((frame_buf[0] >> 5) & 0x07u);
+            int has_crc10 = (frame_buf[1] & QRED_FLAG_CRC16) != 0;
+            int crc_ok = 1;
+            if (has_crc10) {
+                if (b10_len < 4) {
+                    crc_ok = 0;
+                } else {
+                    size_t pre = b10_len - 2;
+                    uint16_t exp = (uint16_t)(((uint16_t)frame_buf[pre] << 8) | frame_buf[pre + 1]);
+                    crc_ok = (qred_crc16_ccitt(frame_buf, pre) == exp);
+                }
+            }
+            if ((ver == 1 || ver == 2) && crc_ok) {
+                *frame_len = b10_len;
+                st = QRED_OK;
+                decoded_b10 = 1;
+            }
+        }
+    }
+    if (!decoded_b10) {
+        st = is_path
+            ? qred_decode_base42(payload, plen, frame_buf, frame_cap, frame_len)
+            : qred_decode_base43(payload, plen, frame_buf, frame_cap, frame_len);
+    }
     if (st != QRED_OK) return st;
 
     if (*frame_len < 2) return QRED_ERR_CORRUPT_DATA;
@@ -236,8 +279,8 @@ const char *qred_doc_type_name(uint8_t doc_type) {
 }
 
 const char *qred_codec_name(uint8_t codec) {
-    static const char *names[6] = {
-        "RAW", "SP-BPE-AC", "PPM-W", "DICT-LZ-AC", "LZ-PPM-RC", "DEFLATE-RAW"
+    static const char *names[7] = {
+        "RAW", "SP-BPE-AC", "PPM-W", "DICT-LZ-AC", "LZ-PPM-RC", "DEFLATE-RAW", "BROTLI-11"
     };
-    return codec < 6 ? names[codec] : "unknown";
+    return codec < 7 ? names[codec] : "unknown";
 }

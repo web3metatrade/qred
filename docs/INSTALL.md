@@ -1,6 +1,6 @@
 # QRED-002 Installation, Configuration & Self-Hosting Guide
 
-> **Standard:** QRED-002 v2.0.0 · **Author & Creator:** [Alex Patrut](https://patrut.com) (`alex@patrut.com`)
+> **Standard:** QRED-002 v2.3.0 · **Author & Creator:** [Alex Patrut](https://patrut.com) (`alex@patrut.com`)
 > **Official Docs:** [https://docs.qred.dev](https://docs.qred.dev) · **Release Kits & Checksums:** [https://registry.qred.dev/v2/kits/SHA256SUMS.txt](https://registry.qred.dev/v2/kits/SHA256SUMS.txt)
 > **License:** Apps & API: `GNU AGPL-3.0-or-later` · SDKs & Libraries: `GNU LGPL-3.0-or-later` · Spec & Vectors: `CC BY-SA 4.0`
 
@@ -30,16 +30,16 @@ Official standalone kits with embedded `LICENSE.MD` and conformance tests are ho
 ```bash
 # 1. Download the signed-integrity manifest + desired kit (example: C99 SDK)
 curl -fsSLO https://registry.qred.dev/v2/kits/SHA256SUMS.txt
-curl -fsSLO https://registry.qred.dev/v2/kits/qred-sdk-c99-2.0.0.tar.gz
+curl -fsSLO https://registry.qred.dev/v2/kits/qred-sdk-c99-2.3.0.tar.gz
 
 # 2. Verify cryptographic SHA-256 integrity (Linux / macOS)
 sha256sum --ignore-missing -c SHA256SUMS.txt
 # macOS alternative: shasum -a 256 --ignore-missing -c SHA256SUMS.txt
-# Windows PowerShell: Get-FileHash .\qred-sdk-c99-2.0.0.tar.gz -Algorithm SHA256
+# Windows PowerShell: Get-FileHash .\qred-sdk-c99-2.3.0.tar.gz -Algorithm SHA256
 
 # 3. Extract and run the bundled self-test
-tar -xzf qred-sdk-c99-2.0.0.tar.gz
-cd qred-sdk-c99-2.0.0 && make test
+tar -xzf qred-sdk-c99-2.3.0.tar.gz
+cd qred-sdk-c99-2.3.0 && make test
 ```
 
 ---
@@ -99,7 +99,7 @@ If your site runs a strict CSP (`script-src 'self' https://registry.qred.dev`), 
 ```html
 <link rel="modulepreload"
       href="https://registry.qred.dev/v2/qred.min.js"
-      integrity="sha384-dfBp2YTxPlY7vTrBF5exRxN3rs4vsKdReVLeEiqpSErGVrhP+1ukYulcntkO9LM1"
+      integrity="sha384-KIVnZ2eCrJDdEvsOB1Tc/sxa3vPclHSX8JIvHOHzAMx1ZasocDzdCxr4t+DByN81"
       crossorigin="anonymous">
 ```
 
@@ -107,15 +107,15 @@ If your site runs a strict CSP (`script-src 'self' https://registry.qred.dev`), 
 
 ## 3. Node.js & TypeScript (`@qred/core`)
 
-**Requirements:** Node.js `>= 18.0.0` (built-in Web Crypto API + `node:zlib` raw DEFLATE).
+**Requirements:** Node.js `>= 18.0.0` (built-in Web Crypto API + `node:zlib` raw DEFLATE & Brotli-11).
 
 ### Install from Release Kit or GitHub
 
 ```bash
 # Option A: From official verified kit
-curl -fsSLO https://registry.qred.dev/v2/kits/qred-sdk-js-2.0.0.tar.gz
-tar -xzf qred-sdk-js-2.0.0.tar.gz
-cd qred-sdk-js-2.0.0 && node test/conformance.mjs
+curl -fsSLO https://registry.qred.dev/v2/kits/qred-sdk-js-2.3.0.tar.gz
+tar -xzf qred-sdk-js-2.3.0.tar.gz
+cd qred-sdk-js-2.3.0 && node test/conformance.mjs
 
 # Option B: Direct git clone
 git clone https://github.com/web3metatrade/qred.git
@@ -160,9 +160,9 @@ console.log('RFC-6962 Merkle Root:', await computeMerkleRoot([d1.docHash, d2.doc
 ### Option A: Zero-Dependency Pure Python (`qred-standard`, Python 3.9+)
 
 ```bash
-curl -fsSLO https://registry.qred.dev/v2/kits/qred-sdk-python-2.0.0.tar.gz
-tar -xzf qred-sdk-python-2.0.0.tar.gz
-cd qred-sdk-python-2.0.0
+curl -fsSLO https://registry.qred.dev/v2/kits/qred-sdk-python-2.3.0.tar.gz
+tar -xzf qred-sdk-python-2.3.0.tar.gz
+cd qred-sdk-python-2.3.0
 python3 tests/test_conformance.py
 pip install .
 ```
@@ -191,9 +191,9 @@ python3 -c "import qred_native; print(qred_native.encode_base43(b'QRED-002'))"
 ### Option A: Zero-Dependency C99 (Ideal for Embedded, STM32, ESP32, POS, ERP)
 
 ```bash
-curl -fsSLO https://registry.qred.dev/v2/kits/qred-sdk-c99-2.0.0.tar.gz
-tar -xzf qred-sdk-c99-2.0.0.tar.gz
-cd qred-sdk-c99-2.0.0
+curl -fsSLO https://registry.qred.dev/v2/kits/qred-sdk-c99-2.3.0.tar.gz
+tar -xzf qred-sdk-c99-2.3.0.tar.gz
+cd qred-sdk-c99-2.3.0
 make test     # Compiles with -std=c99 -O2 -Wall -Wextra -Werror & runs conformance
 make lib      # Produces libqred.a
 ```

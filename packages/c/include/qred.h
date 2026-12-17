@@ -1,6 +1,6 @@
 /**
  * SPDX-License-Identifier: LGPL-3.0-or-later
- * QRED-002 Open Standard — C99 Zero-Dependency Reference Header (v2.0.0)
+ * QRED-002 Open Standard — C99 Zero-Dependency Reference Header (v2.3.0)
  * Author & Creator: Alex Patrut (https://patrut.com · alex@patrut.com)
  * Specification   : https://docs.qred.dev/QRED-002.md
  * License         : GNU LGPL-3.0-or-later (see LICENSE.MD)
@@ -16,7 +16,7 @@ extern "C" {
 #endif
 
 #define QRED_STANDARD_PROTOCOL "QRED-002"
-#define QRED_STANDARD_VERSION  "2.0.0"
+#define QRED_STANDARD_VERSION  "2.3.0"
 #define QRED_STANDARD_AUTHOR   "Alex Patrut"
 #define QRED_STANDARD_URL      "https://patrut.com"
 
@@ -49,6 +49,15 @@ typedef struct {
     size_t   binary_len;
     size_t   pre_crc_len;
 } qred_frame_info_t;
+
+/** Return non-zero if string consists exclusively of ASCII digits 0-9 (QR-B10). */
+int qred_is_base10_payload(const char *in, size_t in_len);
+
+/** Encode binary buffer into QR-B10 Numeric string (99.66% QR efficiency, null-terminated). */
+qred_status_t qred_encode_base10(const uint8_t *in, size_t in_len, char *out, size_t out_cap, size_t *out_len);
+
+/** Decode QR-B10 Numeric string into exact binary buffer. */
+qred_status_t qred_decode_base10(const char *in, size_t in_len, uint8_t *out, size_t out_cap, size_t *out_len);
 
 /** Encode binary buffer into QR-B43 string (null-terminated). */
 qred_status_t qred_encode_base43(const uint8_t *in, size_t in_len, char *out, size_t out_cap, size_t *out_len);

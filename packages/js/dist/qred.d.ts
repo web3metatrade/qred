@@ -1,6 +1,6 @@
 /**
  * SPDX-License-Identifier: LGPL-3.0-or-later
- * QRED-002 Open Standard TypeScript Definitions (@qred/core v2.0.0)
+ * QRED-002 Open Standard TypeScript Definitions (@qred/core v2.3.0)
  * Author & Creator: Alex Patrut (https://patrut.com · alex@patrut.com)
  */
 
@@ -26,6 +26,7 @@ export const CODECS: {
   readonly DICT_LZ_AC: 3;
   readonly LZ_PPM_RC: 4;
   readonly DEFLATE_RAW: 5;
+  readonly BROTLI_11: 6;
 };
 export const CODEC_NAMES: readonly string[];
 export const THEMES: readonly string[];
@@ -60,7 +61,7 @@ export interface EncodeQredOptions {
   docType: number;
   content: unknown;
   baseUrl?: string;
-  urlMode?: 'fragment' | 'path';
+  urlMode?: 'numeric' | 'fragment' | 'path';
   theme?: number | string;
   ecc?: 'L' | 'M' | 'Q' | 'H';
   crc16?: boolean;
@@ -97,7 +98,7 @@ export interface EncodeQredResult {
 
 export interface DecodeQredOptions {
   passphrase?: string | null;
-  urlMode?: 'auto' | 'fragment' | 'path';
+  urlMode?: 'auto' | 'numeric' | 'fragment' | 'path';
   resolveTemplate?: ((qtidInfo: unknown) => unknown | Promise<unknown>) | null;
   resolvePublicKey?: ((keyIdHex: string, kidNum: number) => unknown | Promise<unknown>) | null;
   allowMissingTemplate?: boolean;
@@ -138,6 +139,9 @@ export function decodeQredLink(urlOrPayload: string, options?: DecodeQredOptions
 export const encodeQuarkLink: typeof encodeQredLink;
 export const decodeQuarkLink: typeof decodeQredLink;
 
+export function isBase10Payload(str: string): boolean;
+export function encodeBase10(bytes: Uint8Array): string;
+export function decodeBase10(str: string): Uint8Array;
 export function encodeBase43(bytes: Uint8Array): string;
 export function decodeBase43(str: string): Uint8Array;
 export function encodeBase42(bytes: Uint8Array): string;

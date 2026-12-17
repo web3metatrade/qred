@@ -8,11 +8,13 @@ use std::process;
 
 fn print_usage() {
     eprintln!(
-        "qred v2.0.0 — QRED-002 Open Standard CLI (Created by Alex Patrut · https://patrut.com)\n\
+        "qred v2.3.0 — QRED-002 Open Standard CLI (Created by Alex Patrut · https://patrut.com)\n\
          License: GNU LGPL-3.0-or-later (https://docs.qred.dev/LICENSE.MD)\n\n\
          Usage:\n\
-           qred inspect <QRED_URL_OR_PAYLOAD>   Verify CRC16, header, codec & SHA-256 docHash\n\
-           qred b43-encode                      Encode stdin bytes to QR-B43\n\
+           qred inspect <QRED_URL_OR_PAYLOAD>   Verify CRC16, header, codec (incl. BROTLI-11) & SHA-256\n\
+           qred b10-encode                      Encode stdin bytes to QR-B10 (99.66% Numeric)\n\
+           qred b10-decode <B10_DIGITS>         Decode QR-B10 string to raw stdout bytes\n\
+           qred b43-encode                      Encode stdin bytes to QR-B43 (98.66% Alnum)\n\
            qred b43-decode <B43_STRING>         Decode QR-B43 string to raw stdout bytes\n\
            qred merkle <HASH1> <HASH2> ...      Compute RFC-6962 SHA-256 Merkle Root"
     );
@@ -42,6 +44,27 @@ fn main() {
                     println!("  Encrypted  : {}", info.is_encrypted);
                     println!("  Binary Size: {} bytes", info.binary_len);
                     println!("  Doc SHA-256: {}", info.doc_hash_sha256);
+                }
+                Err(e) => {
+                    eprintln!("Error: {e}");
+                    process::exit(1);
+                }
+            }
+        }
+        "b10-encode" => {
+            let mut buf = Vec::new();
+            io::stdin().read_to_end(&mut buf).expect("read stdin");
+            println!("{}", qred_core::encode_base10(&buf));
+        }
+        "b10-decode" => {
+            let Some(s) = args.get(2) else {
+                eprintln!("Error: missing QR-B10 digits");
+                process::exit(2);
+            };
+            match qred_core::decode_base10(s) {
+                Ok(bytes) => {
+                    use std::io::Write;
+                    io::stdout().write_all(&bytes).expect("write stdout");
                 }
                 Err(e) => {
                     eprintln!("Error: {e}");

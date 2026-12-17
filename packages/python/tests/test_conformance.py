@@ -14,8 +14,10 @@ from qred import (
     QRED_STANDARD,
     compute_merkle_root,
     crc16_ccitt,
+    decode_base10,
     decode_base42,
     decode_base43,
+    encode_base10,
     encode_base42,
     encode_base43,
     inspect_qred_link,
@@ -27,9 +29,11 @@ assert QRED_STANDARD["protocol"] == "QRED-002"
 assert QRED_STANDARD["author"] == "Alex Patrut"
 assert QRED_STANDARD["author_url"] == "https://patrut.com"
 
-# 1. Radix & CRC16 vectors
+# 1. Radix (QR-B10, QR-B43, QR-B42) & CRC16 vectors
 for v in suite["radixVectors"]:
     raw = bytes.fromhex(v["inputHex"])
+    assert encode_base10(raw) == v["qrB10"], f"QR-B10 encode failed: {v['name']}"
+    assert decode_base10(v["qrB10"]).hex() == v["inputHex"], f"QR-B10 decode failed: {v['name']}"
     assert encode_base43(raw) == v["qrB43"], f"QR-B43 encode failed: {v['name']}"
     assert decode_base43(v["qrB43"]).hex() == v["inputHex"], f"QR-B43 decode failed: {v['name']}"
     assert encode_base42(raw) == v["qrB42"], f"QR-B42 encode failed: {v['name']}"

@@ -7,6 +7,16 @@ use pyo3::prelude::*;
 use pyo3::types::PyDict;
 
 #[pyfunction]
+fn encode_base10(data: &[u8]) -> String {
+    qred_core::encode_base10(data)
+}
+
+#[pyfunction]
+fn decode_base10(input: &str) -> PyResult<Vec<u8>> {
+    qred_core::decode_base10(input).map_err(|e| PyValueError::new_err(e.to_string()))
+}
+
+#[pyfunction]
 fn encode_base43(data: &[u8]) -> String {
     qred_core::encode_base43(data)
 }
@@ -40,6 +50,8 @@ fn inspect_link<'py>(py: Python<'py>, url: &str) -> PyResult<Bound<'py, PyDict>>
 
 #[pymodule]
 fn qred_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_function(wrap_pyfunction!(encode_base10, m)?)?;
+    m.add_function(wrap_pyfunction!(decode_base10, m)?)?;
     m.add_function(wrap_pyfunction!(encode_base43, m)?)?;
     m.add_function(wrap_pyfunction!(decode_base43, m)?)?;
     m.add_function(wrap_pyfunction!(crc16_ccitt, m)?)?;

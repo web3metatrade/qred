@@ -1,10 +1,11 @@
 //! SPDX-License-Identifier: LGPL-3.0-or-later
-//! QRED-002 Open Standard — Rust Core SDK (`qred-core` v2.0.0)
+//! QRED-002 Open Standard — Rust Core SDK (`qred-core` v2.3.0)
 //! Author & Creator: Alex Patrut (https://patrut.com · alex@patrut.com)
 //! Specification   : https://docs.qred.dev/QRED-002.md
 
 use sha2::{Digest, Sha256};
 
+pub const ALPHABET_B10: &[u8; 10] = b"0123456789";
 pub const ALPHABET_B43: &[u8; 43] = b"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$*+-./:";
 pub const ALPHABET_B42: &[u8; 42] = b"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$*+-.:";
 
@@ -24,13 +25,14 @@ pub const DOC_TYPE_NAMES: [&str; 8] = [
     "template_def",
 ];
 
-pub const CODEC_NAMES: [&str; 6] = [
+pub const CODEC_NAMES: [&str; 7] = [
     "RAW",
     "SP-BPE-AC",
     "PPM-W",
     "DICT-LZ-AC",
     "LZ-PPM-RC",
     "DEFLATE-RAW",
+    "BROTLI-11",
 ];
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -139,6 +141,21 @@ fn decode_radix(input: &str, alphabet: &[u8]) -> Result<Vec<u8>, QredError> {
     Ok(limbs)
 }
 
+/// Return true when a payload consists exclusively of ASCII decimal digits `0-9` (QR-B10).
+pub fn is_base10_payload(input: &str) -> bool {
+    !input.is_empty() && input.bytes().all(|b| b.is_ascii_digit())
+}
+
+/// Encode bytes using QRED-002 QR-B10 Numeric Mode (99.66% QR channel efficiency, up to 2,924 B in V40-L).
+pub fn encode_base10(data: &[u8]) -> String {
+    encode_radix(data, ALPHABET_B10)
+}
+
+/// Decode a QRED-002 QR-B10 Numeric payload back to exact bytes.
+pub fn decode_base10(input: &str) -> Result<Vec<u8>, QredError> {
+    decode_radix(input, ALPHABET_B10)
+}
+
 /// Encode bytes using QRED-002 QR-B43 (98.66% QR Alphanumeric efficiency).
 pub fn encode_base43(data: &[u8]) -> String {
     encode_radix(data, ALPHABET_B43)
@@ -209,10 +226,26 @@ pub fn inspect_link(url_or_payload: &str) -> Result<QredFrameInfo, QredError> {
         (trimmed, false)
     };
 
-    let binary = if is_path {
-        decode_base42(payload)?
-    } else {
-        decode_base43(payload)?
+    let mut binary: Option<Vec<u8>> = None;
+    if is_base10_payload(payload) {
+        if let Ok(b10) = decode_base10(payload) {
+            if b10.len() >= 2 {
+                let ver = (b10[0] >> 5) & 0x07;
+                let has_crc10 = (b10[1] & FLAG_CRC16) != 0;
+                let crc_ok = !has_crc10
+                    || (b10.len() >= 4
+                        && u16::from_be_bytes([b10[b10.len() - 2], b10[b10.len() - 1]])
+                            == crc16_ccitt(&b10[..b10.len() - 2]));
+                if (ver == 1 || ver == 2) && crc_ok {
+                    binary = Some(b10);
+                }
+            }
+        }
+    }
+    let binary = match binary {
+        Some(b) => b,
+        None if is_path => decode_base42(payload)?,
+        None => decode_base43(payload)?,
     };
     if binary.len() < 2 {
         return Err(QredError::FrameTooShort);
@@ -328,6 +361,55 @@ pub mod ffi {
     }
 
     #[no_mangle]
+    pub unsafe extern "C" fn qred_rs_encode_base10(
+        in_ptr: *const u8,
+        in_len: usize,
+        out_ptr: *mut c_char,
+        out_cap: usize,
+        out_len: *mut usize,
+    ) -> i32 {
+        if (in_ptr.is_null() && in_len > 0) || out_ptr.is_null() || out_cap == 0 {
+            return -1;
+        }
+        let input = if in_len == 0 { &[] } else { slice::from_raw_parts(in_ptr, in_len) };
+        let encoded = super::encode_base10(input);
+        let bytes = encoded.as_bytes();
+        if bytes.len() + 1 > out_cap {
+            return -2;
+        }
+        core::ptr::copy_nonoverlapping(bytes.as_ptr() as *const c_char, out_ptr, bytes.len());
+        *out_ptr.add(bytes.len()) = 0;
+        if !out_len.is_null() {
+            *out_len = bytes.len();
+        }
+        0
+    }
+
+    #[no_mangle]
+    pub unsafe extern "C" fn qred_rs_decode_base10(
+        in_ptr: *const c_char,
+        in_len: usize,
+        out_ptr: *mut u8,
+        out_cap: usize,
+        out_len: *mut usize,
+    ) -> i32 {
+        if in_ptr.is_null() || in_len == 0 || out_len.is_null() {
+            return -1;
+        }
+        let raw = slice::from_raw_parts(in_ptr as *const u8, in_len);
+        let Ok(text) = core::str::from_utf8(raw) else { return -3 };
+        let Ok(decoded) = super::decode_base10(text) else { return -4 };
+        if decoded.len() > out_cap {
+            return -2;
+        }
+        if !decoded.is_empty() && !out_ptr.is_null() {
+            core::ptr::copy_nonoverlapping(decoded.as_ptr(), out_ptr, decoded.len());
+        }
+        *out_len = decoded.len();
+        0
+    }
+
+    #[no_mangle]
     pub unsafe extern "C" fn qred_rs_encode_base43(
         in_ptr: *const u8,
         in_len: usize,
@@ -411,6 +493,16 @@ pub mod wasm {
     use wasm_bindgen::prelude::*;
 
     #[wasm_bindgen]
+    pub fn wasm_encode_base10(data: &[u8]) -> String {
+        super::encode_base10(data)
+    }
+
+    #[wasm_bindgen]
+    pub fn wasm_decode_base10(input: &str) -> Result<Vec<u8>, JsValue> {
+        super::decode_base10(input).map_err(|e| JsValue::from_str(&e.to_string()))
+    }
+
+    #[wasm_bindgen]
     pub fn wasm_encode_base43(data: &[u8]) -> String {
         super::encode_base43(data)
     }
@@ -437,6 +529,8 @@ mod tests {
 
         for v in suite["radixVectors"].as_array().unwrap() {
             let bytes = from_hex(v["inputHex"].as_str().unwrap()).unwrap();
+            assert_eq!(encode_base10(&bytes), v["qrB10"].as_str().unwrap());
+            assert_eq!(decode_base10(v["qrB10"].as_str().unwrap()).unwrap(), bytes);
             assert_eq!(encode_base43(&bytes), v["qrB43"].as_str().unwrap());
             assert_eq!(decode_base43(v["qrB43"].as_str().unwrap()).unwrap(), bytes);
             assert_eq!(encode_base42(&bytes), v["qrB42"].as_str().unwrap());

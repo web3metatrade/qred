@@ -1,6 +1,6 @@
 {
   "name": "@qred/core",
-  "version": "2.0.0",
+  "version": "2.3.0",
   "description": "QRED-002 Open Standard zero-dependency SDK for encoding, decoding, signing, encrypting, and verifying high-density QR web links.",
   "type": "module",
   "main": "./dist/qred.min.js",

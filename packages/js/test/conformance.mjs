@@ -21,9 +21,11 @@ assert.equal(qred.QRED_STANDARD.protocol, 'QRED-002');
 assert.equal(qred.QRED_STANDARD.author, 'Alex Patrut');
 assert.equal(qred.QRED_STANDARD.authorUrl, 'https://patrut.com');
 
-// 2. Radix & CRC16 vectors
+// 2. Radix (QR-B10, QR-B43, QR-B42) & CRC16 vectors
 for (const v of suite.radixVectors) {
   const bytes = fromHex(v.inputHex);
+  assert.equal(qred.encodeBase10(bytes), v.qrB10, `QR-B10 encode failed: ${v.name}`);
+  assert.equal(toHex(qred.decodeBase10(v.qrB10)), v.inputHex, `QR-B10 decode failed: ${v.name}`);
   assert.equal(qred.encodeBase43(bytes), v.qrB43, `QR-B43 encode failed: ${v.name}`);
   assert.equal(toHex(qred.decodeBase43(v.qrB43)), v.inputHex, `QR-B43 decode failed: ${v.name}`);
   assert.equal(qred.encodeBase42(bytes), v.qrB42, `QR-B42 encode failed: ${v.name}`);
@@ -31,13 +33,14 @@ for (const v of suite.radixVectors) {
   assert.equal(qred.crc16ccitt(bytes).toString(16).padStart(4, '0'), v.crc16Hex, `CRC16 failed: ${v.name}`);
 }
 
-// 3. All 8 Document Type vectors
+// 3. All Document Type vectors (QR-B10 default + BROTLI-11 + QBIN + Custom Dict)
 for (const v of suite.documentVectors) {
   const dec = await qred.decodeQredLink(v.url);
   assert.equal(dec.docType, v.docType, `docType mismatch: ${v.id}`);
   assert.equal(dec.integrity.crcValid, true, `CRC16 invalid: ${v.id}`);
   assert.equal(dec.docHash, v.docHashSha256, `docHash mismatch: ${v.id}`);
-  assert.equal(toHex(qred.decodeBase43(v.payloadB43)), v.binaryHex, `binary mismatch: ${v.id}`);
+  const binFromPayload = v.payloadB10 ? qred.decodeBase10(v.payloadB10) : qred.decodeBase43(v.payloadB43);
+  assert.equal(toHex(binFromPayload), v.binaryHex, `binary mismatch: ${v.id}`);
 }
 
 // 4. Encrypted AES-256-GCM v2 AAD vector
